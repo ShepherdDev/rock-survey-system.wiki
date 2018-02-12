@@ -1,3 +1,205 @@
-Welcome to the rock-survey-system wiki!
+# About
+
+<img src="Images/animaniacs_survey.png" width="50%" alt="Would you like to take a survey?">
+
+We all need to take surveys of some kind. Sometimes these are official surveys
+where we need to tally answers and get some counts. Other times we just need
+a simple way to collect information from somebody to keep on file.
+
+Either way, there are two basic types of surveys that this plugin provides.
+
+1. Questions with blanks to be filled in and filed.
+2. Tests that are graded.
+
+Any survey can be turned into a test by enabling test-mode and specifying
+the "passing grade" and setting the correct answers.
+
+## Simple survey
 
 ![Member Survey Overview](wiki/Images/MemberSurvey-1.png)
+
+Let's start with a simple survey that asks the user some questions and stores
+the data for us to look at later. We are going to setup a Member Survey that
+we will ask all congregants to take so we can get an idea of what kinds of
+things we need to improve.
+
+While you can build such a survey with a Workflow, those take time and a bit
+of elbow grease to build. You probably can't have your assistant build up a
+survey from a Workflow. But, your assistant can probably build up a survey
+with this plugin.
+
+> Note: There are times you are going to want to use a workflow for everything.
+> This is not meant to completely replace those instances, but if you just
+> need to process the results with a workflow you can setup a Workflow Trigger
+> to handle the results and do whatever you need with them after they are saved.
+
+### General Details
+
+![Member Survey Details](/Images/MemberSurvey-Details.png)
+
+Here you will set the basic settings for a Survey. Give it a `Name` that makes
+sense to you, but make sure it is user-friendly. Currently this name is only
+used internally but it might end up used on front-facing pages in the future.
+The `Description` will only ever be used internally and you should provide as
+much detail as you can so you remember what this survey was being used for.
+
+Normally the survey will be set active, but once the survey is finished
+and you want to ensure that nobody else can take the survey you can set
+`Is Active` to false. Most surveys will also be set to record answers, but if
+you are only going to be recording when they took the survey then you can
+turn this off.
+
+If you need to move the Survey to another `Category` then you can specify which
+category this survey will be in. If you specify a `Last Attempt Date Attribute`
+and the person taking the survey is logged in then this attribute will be
+updated to contain the date and time they took the survey.
+
+Finally, you can set some `Survey Instruction` text that will display above the survey
+questions when taking the survey. This is optional but is recommended so that
+the user knows exactly what to do and what survey they are taking. When the
+user submits the survey the `Survey Complete Template` text will be displayed.
+There are a number of Lava variables available which are elaborated on
+further down.
+
+### Survey Questions
+
+![Member Survey Questions](/Images/MemberSurvey-Questions.png)
+
+Here is where you will define the questions that will be asked of the user.
+Any field type can be used, though there are probably some that will not
+make much sense to use, such as the Group Picker. Rather than chew up a
+bunch of screen space with pictures of each question I will outline their
+setup below.
+
+* **Sermon Topics**
+  * **Key** = SermonTopics
+  * **Field Type** = Single-Select
+  * **Values** = Finances, Marriage, Raising Children
+  * **Control Type** = Drop Down List
+  * **Show in Grid** = Yes
+* **Lighting Is Too Dark**
+  * **Key** = LightingIsTooDark
+  * **Field Type** = Boolean
+  * **True Text** = Yes
+  * **False Text** = No
+* **Sound Is Too Loud**
+  * **Key** = SoundIsTooLoud
+  * **Field Type** = Boolean
+  * **True Text** = Yes
+  * **False Text** = No
+* **Facilities**
+  * **Key** = Facilities
+  * **Field Type** = Multi-Select
+  * **Values** = Larger Classrooms, More One-on-One time in childcare, Cleaner Restrooms, Softer Toilet Paper
+
+As usual, the Name is what is displayed to the user on the survey entry page
+as the title of that field. If you enter a Description it will be used as
+the help text bubble. You can set a Default Value if you want and it will
+be used like normal.
+
+The `Show in Grid` option will make the answer show up when viewing the
+list of results, and also allow you to filter answers by that attribute.
+
+### Pass Fail Mode
+
+This is only used when setting up a test instead of a survey, so for now
+we are just going to leave it off and discuss it later.
+
+### Survey Entry
+
+![Member Survey Entry](/Images/MemberSurvey-Entry.png)
+
+There isn't much to say here. This is what the survey we have built looks
+like when we take it by clicking the Run button.
+
+### Result List
+
+![Member Survey Results](/Images/MemberSurvey-Results.png)
+
+As you can see, when viewing the list you can filter by the person that
+completed the survey as well as when it was completed. Any questions that
+were marked as Show on Grid will also be options to filter by. When
+exporting the results the Excel file will include *all* question fields, not
+just the ones that are currently displayed. This means you can export the
+entire list and use Excel to tally up total selections.
+
+### Result Details
+
+![Member Survey Result Details](/Images/MemberSurvey-ResultDetails.png)
+
+Clicking on a single item will allow you to view the specific details
+about that result. Every question and answer.
+
+## Staff Survey
+
+![Staff Survey Overview](/Images/StaffSurvey-Overview.png)
+
+So we covered a basic survey. We are going to add some new features by
+implementing a new survey in test mode. I'll skip over some things that
+we already covered previously, so be sure to review the section above.
+
+If you notice in the image above, there is a new button called
+`Edit Answers`. This is an indication that the survey is in test mode and
+allows you to edit the answers (covered later).
+
+### General Details
+
+![Staff Survey Complete Template](/Images/StaffSurvey-CompleteTemplate.png)
+
+Since we already covered the rest of the fields, we'll just briefly touch
+on the `Survey Complete Template` field and give you the example above to
+show how to tell if they passed or failed the survey.
+
+### Survey Questions
+
+Here are the questions we will be asking on this survey:
+
+* **Are you alive?**
+  * **Key** = Areyoualive
+  * **Field Type** = Boolean
+  * **True Text** = Yes
+  * **False Text** = No
+  * **Show in Grid** = Yes
+* **What is Four Plus Four**
+  * **Key** = WhatisFourPlusFour
+  * **Field Type** = Integer
+* **What is the Trinity**
+  * **Key** = WhatistheTrinity
+  * **Field Type** = Multi-Select
+  * **Values** = James Dean, Jesus Christ, Bruce Lee, Chuck Norris, Holy Spirit, God the Father, Sebastion Bach
+
+### Pass Fail Mode
+
+![Staff Survey Pass Fail Mode](/Images/StaffSurvey-PassFailMode.png)
+
+When you enable Pass Fail Mode you need to specify the `Passing Grade`
+percentage that they must answer correctly to be marked as passing the
+test. Additionally, you can set a `Last Passed Date Attribute`. Like the
+`Last Attempt Date Attribute`, this attribute is set automatically if the
+person is logged in. But, it is only set to the current date and time if
+the person actually passes the test.
+
+This allows you to determine when the last time was that somebody passed
+a test to know if they need to retake it. For example, if you have all
+staff take a "test" every 18 months to make sure they are aware of certain
+staff rules and regulations. Such as how to handle credit cards, anything
+to do with children, etc. You can simply setup a Data View and configure it
+to show everybody who is a staff member but has the attribute specified here
+does not contain a date within the past 18 months.
+
+### Result List
+
+![Staff Survey Results](/Images/StaffSurvey-Results.png)
+
+The only difference between this result list and the one we covered above
+is the addition of the `Did Pass` and `Score` columns. These show, as you
+would expect, whether or not the test was passed and their score.
+
+### Result Details
+
+![Staff Survey Result Details](/Images/StaffSurvey-ResultDetails.png)
+
+Clicking on a single item will allow you to view the specific details
+about that result. Every question and answer. In addition to the normal
+details you will also see in the top right corner whether they passed
+and what their score was.
