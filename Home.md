@@ -187,6 +187,18 @@ to do with children, etc. You can simply setup a Data View and configure it
 to show everybody who is a staff member but has the attribute specified here
 does not contain a date within the past 18 months.
 
+### Edit Answers
+
+As we mentioned, when looking at the survey when it is in Test Mode you
+will have a new button called `Edit Answers`. Clicking this button will
+allow you to set the correct answers.
+
+![Staff Survey Edit Answers](wiki/Images/StaffSurvey-EditAnswers.png)
+
+> Note: You cannot pick some questions to be in test mode and some not. So
+> if you are going to have essay style answers they will always be
+> considered to be incorrect.
+
 ### Result List
 
 ![Staff Survey Results](wiki/Images/StaffSurvey-Results.png)
