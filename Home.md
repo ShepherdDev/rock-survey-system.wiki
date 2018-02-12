@@ -35,7 +35,7 @@ with this plugin.
 
 ### General Details
 
-![Member Survey Details](/Images/MemberSurvey-Details.png)
+![Member Survey Details](wiki/Images/MemberSurvey-Details.png)
 
 Here you will set the basic settings for a Survey. Give it a `Name` that makes
 sense to you, but make sure it is user-friendly. Currently this name is only
@@ -63,7 +63,7 @@ further down.
 
 ### Survey Questions
 
-![Member Survey Questions](/Images/MemberSurvey-Questions.png)
+![Member Survey Questions](wiki/Images/MemberSurvey-Questions.png)
 
 Here is where you will define the questions that will be asked of the user.
 Any field type can be used, though there are probably some that will not
@@ -107,14 +107,14 @@ we are just going to leave it off and discuss it later.
 
 ### Survey Entry
 
-![Member Survey Entry](/Images/MemberSurvey-Entry.png)
+![Member Survey Entry](wiki/Images/MemberSurvey-Entry.png)
 
 There isn't much to say here. This is what the survey we have built looks
 like when we take it by clicking the Run button.
 
 ### Result List
 
-![Member Survey Results](/Images/MemberSurvey-Results.png)
+![Member Survey Results](wiki/Images/MemberSurvey-Results.png)
 
 As you can see, when viewing the list you can filter by the person that
 completed the survey as well as when it was completed. Any questions that
@@ -125,14 +125,14 @@ entire list and use Excel to tally up total selections.
 
 ### Result Details
 
-![Member Survey Result Details](/Images/MemberSurvey-ResultDetails.png)
+![Member Survey Result Details](wiki/Images/MemberSurvey-ResultDetails.png)
 
 Clicking on a single item will allow you to view the specific details
 about that result. Every question and answer.
 
 ## Staff Survey
 
-![Staff Survey Overview](/Images/StaffSurvey-Overview.png)
+![Staff Survey Overview](wiki/Images/StaffSurvey-Overview.png)
 
 So we covered a basic survey. We are going to add some new features by
 implementing a new survey in test mode. I'll skip over some things that
@@ -144,7 +144,7 @@ allows you to edit the answers (covered later).
 
 ### General Details
 
-![Staff Survey Complete Template](/Images/StaffSurvey-CompleteTemplate.png)
+![Staff Survey Complete Template](wiki/Images/StaffSurvey-CompleteTemplate.png)
 
 Since we already covered the rest of the fields, we'll just briefly touch
 on the `Survey Complete Template` field and give you the example above to
@@ -170,7 +170,7 @@ Here are the questions we will be asking on this survey:
 
 ### Pass Fail Mode
 
-![Staff Survey Pass Fail Mode](/Images/StaffSurvey-PassFailMode.png)
+![Staff Survey Pass Fail Mode](wiki/Images/StaffSurvey-PassFailMode.png)
 
 When you enable Pass Fail Mode you need to specify the `Passing Grade`
 percentage that they must answer correctly to be marked as passing the
@@ -189,7 +189,7 @@ does not contain a date within the past 18 months.
 
 ### Result List
 
-![Staff Survey Results](/Images/StaffSurvey-Results.png)
+![Staff Survey Results](wiki/Images/StaffSurvey-Results.png)
 
 The only difference between this result list and the one we covered above
 is the addition of the `Did Pass` and `Score` columns. These show, as you
@@ -197,7 +197,7 @@ would expect, whether or not the test was passed and their score.
 
 ### Result Details
 
-![Staff Survey Result Details](/Images/StaffSurvey-ResultDetails.png)
+![Staff Survey Result Details](wiki/Images/StaffSurvey-ResultDetails.png)
 
 Clicking on a single item will allow you to view the specific details
 about that result. Every question and answer. In addition to the normal
