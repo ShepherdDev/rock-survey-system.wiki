@@ -49,6 +49,10 @@ and you want to ensure that nobody else can take the survey you can set
 you are only going to be recording when they took the survey then you can
 turn this off.
 
+Each Survey can also be flagged to require the person to be logged in. If this
+flag is turned on then they will be redirected to the login page. It functions
+identically to the way Event Registration handles the same flag.
+
 If you need to move the Survey to another `Category` then you can specify which
 category this survey will be in. If you specify a `Last Attempt Date Attribute`
 and the person taking the survey is logged in then this attribute will be
