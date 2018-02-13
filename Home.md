@@ -215,3 +215,68 @@ Clicking on a single item will allow you to view the specific details
 about that result. Every question and answer. In addition to the normal
 details you will also see in the top right corner whether they passed
 and what their score was.
+
+## Merge Fields in Instructions
+
+When designing your `Survey Instructions` you have a number of things
+available to you in addition to the common merge fields like `CurrentPerson`.
+
+```
+{
+  "Survey": {
+    "Name": "Staff Survey",
+    "Description": "A survey taken by staff to see if they should still work here.",
+    "PassingGrade": 100.0,
+    "CategoryId": 991,
+    "InstructionTemplate": "...",
+    "ResultTemplate": "...",
+    "LastAttemptDateAttributeId": null,
+    "LastPassedDateAttributeId": 11920,
+    "RecordAnswers": true,
+    "IsActive": true,
+    "Id": 1,
+    "Guid": "d71226a4-43de-4d77-8400-5f22e449f605"
+  }
+}
+```
+
+## Merge Fields in Complete Template
+
+When designing your `Survey Complete Template` you have a number of things
+available to you in addition to the common merge fields like `CurrentPerson`.
+
+```
+{
+  "Survey": {
+    "Name": "Staff Survey",
+    "Description": "A survey taken by staff to see if they should still work here.",
+    "PassingGrade": 100.0,
+    "CategoryId": 991,
+    "InstructionTemplate": "...",
+    "ResultTemplate": "...",
+    "LastAttemptDateAttributeId": null,
+    "LastPassedDateAttributeId": 11920,
+    "RecordAnswers": true,
+    "IsActive": true,
+    "Id": 1,
+    "Guid": "d71226a4-43de-4d77-8400-5f22e449f605"
+  },
+  "Result": {
+    "SurveyId": 1,
+    "TestResult": 33.333333333333333333333333330,
+    "DidPass": false
+  }
+  "CorrectAnswers": [
+    "Areyoualive"
+  ],
+  "IncorrectAnswers": [
+    "WhatisFourPlusFour",
+    "WhatistheTrinity"
+  ],
+  "Answers": {
+    "Areyoualive": "True",
+    "WhatisFourPlusFour": "6",
+    "WhatistheTrinity": "James Dean,Bruce Lee,Chuck Norris,Sebastion Bach"
+  }
+}
+```
