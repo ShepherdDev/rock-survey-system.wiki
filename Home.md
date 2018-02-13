@@ -14,6 +14,23 @@ Either way, there are two basic types of surveys that this plugin provides.
 Any survey can be turned into a test by enabling test-mode and specifying
 the "passing grade" and setting the correct answers.
 
+# Installation
+
+After installing the plugin you will be nearly ready to go. To find the pages
+for administering the Survey System, you will go to your Admin Tools > Installed
+Plugins page. There you will find the new `Surveys` page that allows you to
+create surveys.
+
+The first thing you will need to do is create a new category to put your
+surveys in. Then you can start creating surveys.
+
+If you are planning to add a public facing page for taking surveys you will
+need to add that page yourself. An internal page is configured for you which
+you can use as a template, but it is basically just adding the new
+`Survey Entry` block to a page. We would suggest giving it a route that
+matches the internal route, `SurveyEntry/{SurveyId}`. Then you can direct
+people to take a survey by going to `http://www.example.org/SurveyEntry/1`.
+
 ## Simple survey
 
 ![Member Survey Overview](wiki/Images/MemberSurvey-1.png)
