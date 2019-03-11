@@ -151,7 +151,38 @@ entire list and use Excel to tally up total selections.
 Clicking on a single item will allow you to view the specific details
 about that result. Every question and answer.
 
-## Staff Survey
+## Workflows
+
+Starting with version 2.0 of the plugin, you can configure a workflow on the survey
+that will be run for every completed survey. Configuring a workflow this way provides
+a few additional features over using the standard Rock workflow triggers.
+
+* Easier to configure.
+* Additional workflow attributes are automatically set if available.
+* Works even if `Record Answers` is turned off.
+
+So first, about the information passed to the workflow. The `Survey Result` object
+is passed as the `Entity` to the workflow. This means you must use the `Set Attribute
+from Entity` action to access it's values. Additionally, the following attribute
+values will be set (matching based on the attribute Key, not the attribute Name):
+
+* `Survey` => The survey object that was taken (this should be defined as a Survey field).
+* `CorrectAnswers` => A comma delimited list of the key names for the correct answers.
+* `IncorrectAnswers` => A comma delimited list of the key names for the incorrect answers.
+
+A very simple Lava Template for the `Set Attribute from Entity` action might look like this:
+
+```
+Hello,
+
+{{ Workflow | Attribute:'Person','FullName' }} has just completed the survey {{ Workflow | Attribute:'Survey','Name' }}.
+
+Answers:
+Question 1: {{ Entity | Attribute:'Question1' }}
+Question 2: {{ Entity | Attribute:'Question2' }}
+```
+
+## Sample Staff Survey
 
 ![Staff Survey Overview](wiki/Images/StaffSurvey-Overview.png)
 
@@ -236,37 +267,6 @@ Clicking on a single item will allow you to view the specific details
 about that result. Every question and answer. In addition to the normal
 details you will also see in the top right corner whether they passed
 and what their score was.
-
-## Workflows
-
-Starting with version 2.0 of the plugin, you can configure a workflow on the survey
-that will be run for every completed survey. Configuring a workflow this way provides
-a few additional features over using the standard Rock workflow triggers.
-
-* Easier to configure.
-* Additional workflow attributes are automatically set if available.
-* Works even if `Record Answers` is turned off.
-
-So first, about the information passed to the workflow. The `Survey Result` object
-is passed as the `Entity` to the workflow. This means you must use the `Set Attribute
-from Entity` action to access it's values. Additionally, the following attribute
-values will be set (matching based on the attribute Key, not the attribute Name):
-
-* `Survey` => The survey object that was taken (this should be defined as a Survey field).
-* `CorrectAnswers` => A comma delimited list of the key names for the correct answers.
-* `IncorrectAnswers` => A comma delimited list of the key names for the incorrect answers.
-
-A very simple Lava Template for the `Set Attribute from Entity` action might look like this:
-
-```
-Hello,
-
-{{ Workflow | Attribute:'Person','FullName' }} has just completed the survey {{ Workflow | Attribute:'Survey','Name' }}.
-
-Answers:
-Question 1: {{ Entity | Attribute:'Question1' }}
-Question 2: {{ Entity | Attribute:'Question2' }}
-```
 
 ## Merge Fields in Instructions
 
