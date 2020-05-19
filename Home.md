@@ -151,6 +151,19 @@ entire list and use Excel to tally up total selections.
 Clicking on a single item will allow you to view the specific details
 about that result. Every question and answer.
 
+### Result Charts
+
+When you are looking at the list of results, you will notice a small "charts" button
+in the top right corner. If you click on it you will be taken to a page that displays
+the results by using charts and graphs. For example, if you have a Single-Select
+question in your survey, then you can see at a glance which answer was selected the
+most.
+
+![Member Survey Result Details](wiki/Images/SurveyCharts.png)
+
+Each question gets it's own panel. In the header of each panel are buttons that allow
+you to pick how the results are displayed with various chart types.
+
 ## Workflows
 
 Starting with version 2.0 of the plugin, you can configure a workflow on the survey
